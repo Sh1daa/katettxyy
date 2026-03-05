@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>katettxy — Official</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #111;
+    color: #eaeaea;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* CANVAS */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* Анимация появления */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1.2s ease forwards;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    background: transparent;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 70px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #bbbbbb;
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+/* Кнопки */
+.buttons {
+    margin-top: 40px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 35px;
+    margin: 10px;
+    border: 1px solid #666;
+    border-radius: 40px;
+    text-decoration: none;
+    color: #eaeaea;
+    transition: 0.4s;
+    backdrop-filter: blur(10px);
+}
+
+.btn:hover {
+    background: #ffffff;
+    color: #111;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255,255,255,0.1);
+}
+
+/* ФОТО */
+.photos {
+    padding: 100px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.photo-card {
+    width: 280px;
+    height: 360px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #777;
+    font-size: 18px;
+    transition: 0.5s;
+    overflow: hidden;
+}
+
+.photo-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* О БЛОКЕ */
+.about {
+    padding: 100px 20px;
+    text-align: center;
+    max-width: 900px;
+    margin: auto;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin-bottom: 30px;
+}
+
+.about p {
+    color: #bdbdbd;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* Footer */
+footer {
+    padding: 40px;
+    text-align: center;
+    font-size: 14px;
+    color: #888;
+    border-top: 1px solid #333;
+}
+
+/* Плавный скролл */
+html {
+    scroll-behavior: smooth;
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<section class="hero fade-in">
+    <h1>@katettxy</h1>
+    <p>
+        TikTok креатор с атмосферным стилем.  
+        Ведёт собственный Telegram-канал,  
+        где ещё больше контента и личных моментов.
+    </p>
+
+    <div class="buttons">
+        <a href="https://www.tiktok.com/@katettxyy?_r=1&_t=ZS-94Q0OhFShmM" class="btn" target="_blank">TikTok</a>
+        <a href="https://t.me/katttxyy" class="btn" target="_blank">Telegram</a>
+        <a href="https://www.instagram.com/katettxy?igsh=MTN3eXo4Z3E0YXRoMw%3D%3D&utm_source=qr" class="btn" target="_blank">Instagram</a>
+    </div>
+</section>
+
+<section class="photos fade-in" style="animation-delay: 0.4s;">
+    <div class="photo-card"><img src="c:\Робота\photo_2026-03-04_23-03-21.jpg" alt=""></div>
+    <div class="photo-card"><img src="c:\Робота\photo_2026-03-04_23-03-25.jpg" alt=""></div>
+    <div class="photo-card"><img src="c:\Робота\photo_2026-03-04_23-03-29.jpg" alt=""></div>
+</section>
+
+<section class="about fade-in" style="animation-delay: 0.6s;">
+    <h2>О ней</h2>
+    <p>
+        katettxy — Это самая красивая девочка на земле,
+        подписывайтесь на ее соц-сети чтобы не упускать возможность любоваться такой красавицей,я бы вдул
+    </p>
+</section>
+
+<footer>
+    © 2026 katettxy — Official Page
+</footer>
+
+<script>
+// Частицы на фоне
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+const particlesArray = [];
+const particleCount = 80;
+
+class Particle {
+    constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.size = Math.random() * 3 + 1;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+    }
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if(this.x < 0 || this.x > width) this.speedX *= -1;
+        if(this.y < 0 || this.y > height) this.speedY *= -1;
+    }
+    draw() {
+        ctx.fillStyle = 'rgba(255,255,255,0.15)';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+        ctx.fill();
+    }
+}
+
+function initParticles() {
+    for(let i=0; i<particleCount; i++) {
+        particlesArray.push(new Particle());
+    }
+}
+function animateParticles() {
+    ctx.clearRect(0,0,width,height);
+    for(let i=0; i<particlesArray.length; i++){
+        particlesArray[i].update();
+        particlesArray[i].draw();
+    }
+    requestAnimationFrame(animateParticles);
+}
+initParticles();
+animateParticles();
+
+window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
